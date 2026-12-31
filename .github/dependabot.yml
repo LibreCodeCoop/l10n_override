@@ -13,7 +13,20 @@ multi-ecosystem-groups:
 updates:
   # Maintain dependencies for Composer
   - package-ecosystem: "composer" # See documentation for possible values
-    directory: "/" # Location of package manifests
+    directories:
+      - /
+      - /vendor-bin/cs-fixer
+      - /vendor-bin/phpunit
+      - /vendor-bin/psalm
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+    labels:
+    - 3. to review
+    - dependencies
+
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
     labels:
